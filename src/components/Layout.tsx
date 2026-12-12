@@ -58,6 +58,13 @@ const Layout = ({ children }: LayoutProps) => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <a
+        href="#contenuto"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Salta al contenuto
+      </a>
+
       {/* Navigation */}
       <nav
         className={`fixed left-0 right-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
@@ -124,7 +131,7 @@ const Layout = ({ children }: LayoutProps) => {
       </nav>
 
       {/* Main content */}
-      <main key={location.pathname} className="page-enter flex-1 pt-16">
+      <main id="contenuto" tabIndex={-1} key={location.pathname} className="page-enter flex-1 pt-16 outline-none">
         {children}
       </main>
 

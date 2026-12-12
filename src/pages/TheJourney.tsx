@@ -462,6 +462,16 @@ const VerbWheelDemo = () => {
   };
   useEffect(() => clearTimers, []);
 
+  // Da tastiera la ruota si chiude con Esc (con il mouse basta cliccare fuori)
+  useEffect(() => {
+    if (!target) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setTarget(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [target]);
+
   const openWheel = (spot: Hotspot) => {
     clearTimers();
     setScript([]);
