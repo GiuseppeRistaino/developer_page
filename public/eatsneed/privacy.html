@@ -130,7 +130,7 @@
         <p class="lead">
           EatsNeed non richiede la creazione di un account: dispensa, lista della spesa e ricette sono salvate sul tuo dispositivo. Questa pagina spiega quali dati lasciano il telefono, quando e perché.
         </p>
-        <p class="meta">Ultimo aggiornamento: 2 novembre 2026</p>
+        <p class="meta">Ultimo aggiornamento: 21 dicembre 2026</p>
       </div>
     </header>
 
@@ -164,9 +164,10 @@
       <section>
         <h2>Abbonamento Premium</h2>
         <ul>
-          <li>Il pagamento è gestito interamente da Google Play: il titolare non riceve i dati della tua carta o del tuo account Google.</li>
-          <li>Per verificare che l'abbonamento sia attivo, l'app invia il token d'acquisto di Google Play alle Cloud Functions di EatsNeed (Google Firebase, regione europe-west1, Belgio), che lo controllano con le API di Google Play.</li>
-          <li>Per applicare il limite di 3 richieste IA al giorno viene salvata in Firestore (europe-west1) solo un'impronta crittografica (hash SHA-256) del token, con la data dell'ultimo utilizzo e il numero di richieste del giorno. L'impronta non contiene nome, email o identificativi del tuo account.</li>
+          <li>Il pagamento è gestito interamente da Google Play su Android e dall'App Store di Apple su iPhone e iPad: il titolare non riceve i dati della tua carta né del tuo account Google o Apple.</li>
+          <li>Per verificare che l'abbonamento sia attivo, l'app invia alle Cloud Functions di EatsNeed (Google Firebase, regione europe-west1, Belgio) la prova d'acquisto rilasciata dallo store: su Android il token d'acquisto di Google Play, controllato con le API di Google Play; su iPhone e iPad la transazione firmata da Apple (StoreKit), di cui il server verifica la firma e lo stato con la App Store Server API di Apple.</li>
+          <li>Per applicare il limite di 3 richieste IA al giorno viene salvata in Firestore (europe-west1) solo un'impronta crittografica (hash SHA-256) del token Google Play o dell'identificativo originale della transazione Apple, con la data dell'ultimo utilizzo e il numero di richieste del giorno. L'impronta non contiene nome, email o identificativi del tuo account.</li>
+          <li>Puoi gestire o disdire l'abbonamento in qualsiasi momento da Google Play o dalle impostazioni del tuo account Apple.</li>
         </ul>
       </section>
 
@@ -190,12 +191,16 @@
         <p>
           La versione gratuita mostra banner pubblicitari di <strong>Google AdMob</strong>. Al primo avvio, nei paesi in cui è richiesto, l'app chiede il consenso tramite Google User Messaging Platform; puoi modificarlo in qualsiasi momento da Impostazioni &gt; Privacy e consenso annunci. AdMob può raccogliere l'identificativo pubblicitario del dispositivo, l'indirizzo IP e dati sull'interazione con gli annunci, secondo le <a href="https://policies.google.com/technologies/partner-sites">norme di Google</a>. Con Premium la pubblicità viene disattivata.
         </p>
+        <p>
+          Su iPhone e iPad EatsNeed non chiede il permesso di tracciamento (App Tracking Transparency) e non ti traccia tra app e siti di altre aziende: AdMob non riceve l'identificativo pubblicitario di Apple (IDFA) e può raccogliere solo dati tecnici, come l'indirizzo IP, il modello del dispositivo e l'interazione con gli annunci, per mostrarli e misurarli.
+        </p>
       </section>
 
       <section>
         <h2>Permessi</h2>
         <ul>
           <li><strong>Fotocamera:</strong> per scansionare codici a barre, date di scadenza e scontrini e per fotografare prodotti e ricette.</li>
+          <li><strong>Foto (iPhone e iPad):</strong> per scegliere dalla libreria le foto di uno scontrino; l'app accede solo alle immagini che selezioni.</li>
           <li><strong>Notifiche:</strong> per avvisarti dei prodotti in scadenza.</li>
           <li><strong>Internet:</strong> per Open Food Facts, abbonamento, funzioni IA e pubblicità.</li>
         </ul>
@@ -207,7 +212,7 @@
           <li>Funzioni dell'app, verifica dell'abbonamento e funzioni IA: esecuzione del servizio richiesto (art. 6.1.b GDPR).</li>
           <li>Limite giornaliero delle richieste e prevenzione degli abusi: legittimo interesse del titolare (art. 6.1.f GDPR).</li>
           <li>Pubblicità personalizzata: consenso (art. 6.1.a GDPR), revocabile in qualsiasi momento.</li>
-          <li>L'impronta del token resta in Firestore finché il servizio è attivo e viene aggiornata a ogni utilizzo; puoi chiederne la cancellazione scrivendo al titolare.</li>
+          <li>L'impronta del token o dell'identificativo della transazione resta in Firestore finché il servizio è attivo e viene aggiornata a ogni utilizzo; puoi chiederne la cancellazione scrivendo al titolare.</li>
         </ul>
       </section>
 
