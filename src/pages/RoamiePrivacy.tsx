@@ -47,8 +47,8 @@ const sections = [
     title: "Mappe, luoghi e posizione",
     items: [
       "Roamie non usa il GPS e non legge la posizione del dispositivo.",
-      "Per riconoscere la destinazione e mostrare le tappe sulla mappa, gli indirizzi che scrivi vengono convertiti in coordinate dal servizio di geocodifica del dispositivo, fornito da Apple su iPhone e da Google su Android.",
-      "La mappa usa Google Maps SDK. Per gli utenti Premium, la ricerca della destinazione e la scelta dei luoghi sulla mappa usano Google Places, che riceve il testo cercato o l'identificativo del luogo toccato.",
+      "Per riconoscere la destinazione e mostrare le tappe sulla mappa, gli indirizzi che scrivi e i punti che scegli sulla mappa vengono convertiti in coordinate o indirizzi dal servizio di geocodifica del dispositivo, fornito da Apple su iPhone e da Google su Android.",
+      "La mappa usa Google Maps SDK. La versione attuale dell'app non usa Google Places. Alcune versioni Android precedenti possono usarlo, per gli utenti Premium, nella ricerca della destinazione e nella scelta dei luoghi sulla mappa: in quel caso Google riceve il testo cercato o l'identificativo del luogo toccato.",
       "Se apri le indicazioni stradali, la destinazione viene passata ad Apple Mappe su iPhone o all'app di mappe che scegli su Android.",
       "Google e Apple trattano questi dati secondo le proprie norme (https://policies.google.com/privacy e https://www.apple.com/legal/privacy/).",
     ],

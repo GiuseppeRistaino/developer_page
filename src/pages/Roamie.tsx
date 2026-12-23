@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Cloud,
   FileText,
+  LifeBuoy,
   LockKeyhole,
   Map as MapIcon,
   MapPinned,
@@ -34,6 +35,7 @@ interface FeatureCard {
 }
 
 const privacyUrl = `${import.meta.env.BASE_URL}roamie/privacy.html`;
+const supportUrl = `${import.meta.env.BASE_URL}roamie/support.html`;
 const accountDeletionUrl = `${import.meta.env.BASE_URL}roamie/account-deletion.html`;
 
 const screenshots = [
@@ -104,7 +106,7 @@ const features: FeatureCard[] = [
   {
     icon: MapIcon,
     title: "Luoghi dalla mappa",
-    text: "Per i Premium: locali e attrazioni toccabili sulla mappa, con anteprima economica e dettagli chiesti solo alla conferma.",
+    text: "Per i Premium: tocchi un punto sulla mappa per scegliere la tappa e l'app ne propone l'indirizzo.",
   },
 ];
 
@@ -130,14 +132,14 @@ const techPoints: FeatureCard[] = [
   {
     icon: Sparkles,
     title: "Costi sotto controllo",
-    text: "Mappa e geocoder gratuiti per tutti, Places solo per i Premium con limiti mensili, quote giornaliere sull'API e chiave limitata all'app.",
+    text: "Gli indirizzi sono riconosciuti dal geocoder del telefono e la chiave di Google Maps è limitata all'app.",
   },
 ];
 
 const stack = [
   "Flutter con il design system \"Boarding Pass\" e animazioni a tema viaggio",
   "Firebase Auth, Firestore, Storage, Cloud Functions (Node 22) e FCM",
-  "Google Maps SDK, Places SDK e geocoder del dispositivo",
+  "Google Maps SDK e geocoder del dispositivo",
   "Gemini API con risposte strutturate e validazione lato server",
   "Google Play Billing 9 con abbonamento e acquisto una tantum",
   "AdMob con consenso UMP per il piano gratuito",
@@ -356,10 +358,10 @@ const Roamie = () => {
               <p className="mb-2 text-sm font-medium uppercase tracking-widest text-primary">Privacy</p>
               <h2 className="font-heading text-2xl font-bold">I tuoi dati, sotto il tuo controllo.</h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-                L'informativa descrive account, viaggi condivisi, mappe e luoghi di Google, funzioni IA con Gemini, notifiche, abbonamenti, pubblicità AdMob e l'eliminazione dell'account.
+                L'informativa descrive account, viaggi condivisi, mappe Google, funzioni IA con Gemini, notifiche, abbonamenti, pubblicità AdMob e l'eliminazione dell'account.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="grid shrink-0 gap-3 sm:grid-cols-2">
               <a
                 href={privacyUrl}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
@@ -375,6 +377,13 @@ const Roamie = () => {
                 <FileText size={18} />
                 Termini di utilizzo
               </Link>
+              <a
+                href={supportUrl}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <LifeBuoy size={18} />
+                Assistenza
+              </a>
               <a
                 href={accountDeletionUrl}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
