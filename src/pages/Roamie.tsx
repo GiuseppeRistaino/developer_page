@@ -356,7 +356,7 @@ const Roamie = () => {
               <p className="mb-2 text-sm font-medium uppercase tracking-widest text-primary">Privacy</p>
               <h2 className="font-heading text-2xl font-bold">I tuoi dati, sotto il tuo controllo.</h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-                L'informativa descrive account, viaggi condivisi, mappe e luoghi di Google, funzioni IA con Gemini, notifiche, abbonamenti Google Play, pubblicità AdMob e l'eliminazione dell'account.
+                L'informativa descrive account, viaggi condivisi, mappe e luoghi di Google, funzioni IA con Gemini, notifiche, abbonamenti, pubblicità AdMob e l'eliminazione dell'account.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">

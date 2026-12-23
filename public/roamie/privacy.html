@@ -6,7 +6,7 @@
     <title>Informativa Privacy - Roamie</title>
     <meta
       name="description"
-      content="Informativa Privacy di Roamie: account, viaggi condivisi, mappe e luoghi di Google, funzioni IA con Google Gemini, notifiche, abbonamenti e pubblicità."
+      content="Informativa Privacy di Roamie: account, viaggi condivisi, mappe e luoghi, funzioni IA con Google Gemini, notifiche, abbonamenti e pubblicità."
     />
     <style>
       :root { color-scheme: light; --ink: #1a365d; --muted: #43474e; --brand: #fe6a34; --brand-dark: #c2410c; --amber: #ffd27a; --board: #14161a; --bg: #f3f1ec; --panel: #ffffff; --line: #d9d5cc; }
@@ -38,7 +38,7 @@
         <p class="lead">
           Roamie serve a organizzare viaggi di gruppo: per farlo salva l'account, i viaggi condivisi e la chat su Google Firebase. Questa pagina spiega quali dati vengono trattati, da chi e perché.
         </p>
-        <p class="meta">Ultimo aggiornamento: 4 novembre 2026</p>
+        <p class="meta">Ultimo aggiornamento: 23 dicembre 2026</p>
       </div>
     </header>
 
@@ -53,10 +53,20 @@
       <section>
         <h2>Dati dell'account</h2>
         <ul>
-          <li>Per usare Roamie serve un account: nome, indirizzo email, foto del profilo (facoltativa) e, se accedi con Google, l'identificativo del tuo account Google.</li>
+          <li>Per usare Roamie serve un account: nome, indirizzo email, foto del profilo (facoltativa) e, se accedi con Google o con Apple, l'identificativo che il servizio scelto ci fornisce.</li>
+          <li>Se accedi con Apple puoi nascondere la tua email: in quel caso riceviamo solo l'indirizzo di inoltro creato da Apple.</li>
           <li>L'accesso è gestito da Firebase Authentication. Il titolare non vede né conserva la tua password.</li>
-          <li>Nome, email e foto sono visibili agli altri utenti registrati, che possono cercarti per email per aggiungerti a un viaggio, e ai compagni dei viaggi che condividi.</li>
-          <li>Vengono salvati anche i consensi a termini, privacy e pubblicità, con la data in cui li hai dati.</li>
+          <li>Nome, email e foto possono essere visibili agli altri utenti registrati, che possono cercarti per email per aggiungerti a un viaggio, e ai compagni dei viaggi che condividi.</li>
+          <li>Vengono salvati anche i consensi e le accettazioni di termini e privacy, con la versione dei documenti e la data.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Età minima</h2>
+        <ul>
+          <li>Roamie è riservata a chi ha compiuto 18 anni. Quando accetti i termini confermi di averli, e conserviamo questa conferma con la data.</li>
+          <li>Le versioni Android precedenti, che non chiedono ancora questa conferma, non sono comunque destinate ai minori di 14 anni.</li>
+          <li>Per segnalare l'account di una persona minorenne scrivi a <a href="mailto:vrexas.developer@gmail.com">vrexas.developer@gmail.com</a>.</li>
         </ul>
       </section>
 
@@ -64,8 +74,17 @@
         <h2>Viaggi condivisi</h2>
         <ul>
           <li>Viaggi (nome, destinazione, date, foto di copertina), tappe dell'itinerario (nome, indirizzo, coordinate, orari, note), spese (importi, chi ha pagato e per chi) e messaggi della chat, comprese le foto inviate.</li>
-          <li>Questi dati sono salvati su Google Firebase (Cloud Firestore e Cloud Storage) e sono visibili solo ai membri del viaggio.</li>
+          <li>Questi dati sono salvati su Google Firebase (Cloud Firestore e Cloud Storage) e sono condivisi con i membri del viaggio.</li>
+          <li>L'app usa la fotocamera e le foto solo quando scegli un'immagine da caricare.</li>
           <li>Quando il creatore elimina un viaggio, una Cloud Function cancella anche tappe, spese, chat, notifiche e foto collegate.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Segnalazioni e blocchi nella chat</h2>
+        <ul>
+          <li>Nelle versioni che lo prevedono puoi segnalare un messaggio o il suo autore. Conserviamo chi segnala, chi è segnalato, il viaggio, il messaggio con l'eventuale foto, la data e l'esito, per esaminare gli abusi e gestire eventuali contestazioni.</li>
+          <li>Le persone che blocchi sono salvate in un'area del tuo profilo leggibile solo da te e dalle Cloud Functions.</li>
         </ul>
       </section>
 
@@ -73,16 +92,17 @@
         <h2>Mappe, luoghi e posizione</h2>
         <ul>
           <li>Roamie non usa il GPS e non legge la posizione del dispositivo.</li>
-          <li>Per riconoscere la destinazione e mostrare le tappe sulla mappa, gli indirizzi che scrivi vengono convertiti in coordinate dal servizio di geocodifica del dispositivo (su Android fornito da Google).</li>
+          <li>Per riconoscere la destinazione e mostrare le tappe sulla mappa, gli indirizzi che scrivi vengono convertiti in coordinate dal servizio di geocodifica del dispositivo, fornito da Apple su iPhone e da Google su Android.</li>
           <li>La mappa usa Google Maps SDK. Per gli utenti Premium, la ricerca della destinazione e la scelta dei luoghi sulla mappa usano Google Places, che riceve il testo cercato o l'identificativo del luogo toccato.</li>
-          <li>Google tratta questi dati secondo le proprie norme (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</li>
+          <li>Se apri le indicazioni stradali, la destinazione viene passata ad Apple Mappe su iPhone o all'app di mappe che scegli su Android.</li>
+          <li>Google e Apple trattano questi dati secondo le proprie norme (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a> e <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>).</li>
         </ul>
       </section>
 
       <section>
         <h2>Suggerimenti con l'intelligenza artificiale</h2>
         <ul>
-          <li>Solo per gli utenti Premium e solo quando lo richiedi: l'app invia alla Cloud Function di Roamie la destinazione, le date, le preferenze scelte e le tappe già presenti nel viaggio.</li>
+          <li>Solo per gli utenti Premium e solo quando lo richiedi: l'app invia alla Cloud Function di Roamie la destinazione, le date, le preferenze scelte e le tappe già presenti nel viaggio. Chat, foto, spese ed email restano fuori dalla richiesta.</li>
           <li>La Cloud Function inoltra questi dati a Google Gemini API, che restituisce le tappe suggerite. Il titolare non conserva le richieste né le risposte: conserva solo il numero di richieste del mese (massimo 30) per il limite di utilizzo.</li>
           <li>Google tratta i dati secondo le condizioni della Gemini API (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>) e può elaborarli anche fuori dall'Unione Europea. I suggerimenti sono generati automaticamente e possono contenere errori.</li>
         </ul>
@@ -91,7 +111,8 @@
       <section>
         <h2>Notifiche</h2>
         <ul>
-          <li>Per i messaggi della chat, il token di notifica di ogni tuo dispositivo viene salvato in un'area privata del profilo, leggibile solo da te e dalle Cloud Functions che inviano le notifiche tramite Firebase Cloud Messaging.</li>
+          <li>Per i messaggi della chat, il token di notifica di ogni tuo dispositivo viene salvato in un'area privata del profilo, leggibile solo da te e dalle Cloud Functions che inviano le notifiche tramite Firebase Cloud Messaging. Su iPhone la consegna passa dal servizio di notifiche push di Apple.</li>
+          <li>La notifica può mostrare un'anteprima del messaggio sulla schermata di blocco, secondo le impostazioni del telefono.</li>
           <li>I promemoria di partenza e delle tappe sono programmati sul telefono. Puoi disattivare ogni tipo di notifica dalle impostazioni dell'app o del sistema.</li>
         </ul>
       </section>
@@ -99,25 +120,28 @@
       <section>
         <h2>Abbonamento Premium e acquisti</h2>
         <ul>
-          <li>I pagamenti sono gestiti interamente da Google Play: il titolare non riceve i dati della carta o del tuo account di pagamento.</li>
-          <li>Per attivare Premium o la rimozione della pubblicità, l'app invia il token d'acquisto a una Cloud Function che lo verifica con le API di Google Play. Viene conservata un'impronta del token legata al tuo account, per evitare che lo stesso acquisto sblocchi più account.</li>
+          <li>I pagamenti sono gestiti interamente dall'App Store di Apple su iPhone e da Google Play su Android: il titolare non riceve i dati della carta o del tuo account di pagamento.</li>
+          <li>Per attivare o ripristinare Premium e la rimozione della pubblicità, l'app invia la prova d'acquisto a una Cloud Function che la verifica con Apple o con Google. Apple ci comunica anche rinnovi, scadenze e rimborsi.</li>
+          <li>Conserviamo un'impronta dell'acquisto legata al tuo account, con prodotto, store, stato, data e scadenza, anche per evitare che lo stesso acquisto sblocchi più account.</li>
         </ul>
       </section>
 
       <section>
         <h2>Pubblicità</h2>
         <ul>
-          <li>Il piano gratuito mostra annunci di Google AdMob (banner, interstitial e video con premio facoltativi).</li>
+          <li>Il piano gratuito può mostrare annunci di Google AdMob (banner, interstitial e video con premio facoltativi).</li>
           <li>Dove richiesto dalla legge, il consenso viene raccolto con Google User Messaging Platform e si può modificare dall'app in Profilo &gt; Privacy degli annunci.</li>
-          <li>AdMob può raccogliere l'identificativo pubblicitario del dispositivo, l'indirizzo IP e dati sull'interazione con gli annunci. Con Premium o con l'acquisto "Rimuovi pubblicità" gli annunci vengono disattivati.</li>
+          <li>Su Android AdMob può raccogliere l'identificativo pubblicitario del dispositivo, l'indirizzo IP e dati sull'interazione con gli annunci.</li>
+          <li>Su iPhone Roamie non chiede il permesso di tracciamento (App Tracking Transparency): AdMob non riceve l'identificativo pubblicitario di Apple (IDFA), ma può raccogliere dati tecnici come l'indirizzo IP, il modello del dispositivo e l'interazione con gli annunci.</li>
+          <li>Con Premium o con l'acquisto "Rimuovi pubblicità" gli annunci vengono disattivati.</li>
         </ul>
       </section>
 
       <section>
         <h2>Fornitori, luogo e sicurezza</h2>
         <ul>
-          <li>I dati sono trattati da Google (Firebase, Google Cloud, Maps Platform, Gemini API, AdMob, Google Play) in qualità di responsabile o titolare autonomo, in data center nell'Unione Europea e negli Stati Uniti, con le garanzie previste dal GDPR.</li>
-          <li>Le comunicazioni sono cifrate (HTTPS). L'accesso ai dati è limitato dalle regole di sicurezza di Firestore: ognuno vede solo il proprio profilo privato e i viaggi di cui fa parte.</li>
+          <li>I dati sono trattati da Google (Firebase, Google Cloud, Maps Platform, Gemini API, AdMob, Google Play) e da Apple (accesso con Apple, App Store, notifiche push, geocodifica) in qualità di responsabili o titolari autonomi, anche in data center negli Stati Uniti, con le garanzie previste dal GDPR.</li>
+          <li>Le comunicazioni sono cifrate (HTTPS). L'accesso ai viaggi e ai dati privati del profilo è limitato dalle regole di sicurezza di Firestore.</li>
         </ul>
       </section>
 
@@ -125,34 +149,34 @@
         <h2>Basi giuridiche e conservazione</h2>
         <ul>
           <li>Account, viaggi condivisi, mappe, notifiche, acquisti e funzioni IA: esecuzione del servizio richiesto (art. 6.1.b GDPR).</li>
-          <li>Limiti di utilizzo, verifica degli acquisti e prevenzione degli abusi: legittimo interesse del titolare (art. 6.1.f GDPR).</li>
+          <li>Conferma dell'età, segnalazioni, limiti di utilizzo, verifica degli acquisti e prevenzione degli abusi: legittimo interesse del titolare (art. 6.1.f GDPR).</li>
           <li>Pubblicità personalizzata: consenso (art. 6.1.a GDPR), revocabile in qualsiasi momento.</li>
           <li>I dati restano finché l'account è attivo. Eliminando l'account vengono cancellati come descritto nella pagina di eliminazione account.</li>
-          <li>Roamie non è destinata a minori di 14 anni.</li>
         </ul>
       </section>
 
       <section>
         <h2>Eliminazione dell'account</h2>
         <ul>
-          <li>Puoi eliminare l'account in qualsiasi momento dall'app, in Profilo &gt; Elimina account, dopo aver confermato la password o l'account Google.</li>
+          <li>Puoi eliminare l'account in qualsiasi momento dall'app, in Profilo &gt; Elimina account, dopo aver confermato la password, l'account Google o l'account Apple.</li>
           <li>Vengono eliminati profilo, foto, account di accesso, i viaggi creati da te con tutto il loro contenuto e il contatore dell'IA. Nei viaggi degli altri esci dal gruppo, i tuoi messaggi diventano anonimi e le tue foto in chat vengono cancellate.</li>
           <li>Le spese che hai registrato nei viaggi degli altri restano, senza profilo collegato, perché servono ai conti del gruppo.</li>
-          <li>Eliminare l'account non annulla un abbonamento attivo: va annullato da Google Play.</li>
+          <li>I riferimenti degli acquisti e le segnalazioni di abuso possono essere conservati per il tempo necessario a prevenire abusi e gestire contestazioni.</li>
+          <li>Eliminare l'account non annulla un abbonamento attivo: va annullato dall'App Store o da Google Play, dove lo hai acquistato.</li>
         </ul>
       </section>
 
       <section>
         <h2>Diritti dell'utente</h2>
         <ul>
-          <li>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità od opposizione scrivendo a vrexas.developer@gmail.com.</li>
-          <li>Puoi proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">https://www.garanteprivacy.it</a>).</li>
+          <li>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità od opposizione scrivendo a <a href="mailto:vrexas.developer@gmail.com">vrexas.developer@gmail.com</a>.</li>
+          <li>Puoi revocare i consensi per il futuro e proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">https://www.garanteprivacy.it</a>).</li>
         </ul>
       </section>
 
       <section>
         <h2>Altre pagine</h2>
-        <p>Istruzioni complete: <a href="account-deletion.html">Eliminazione account e dati</a>.</p>
+        <p><a href="account-deletion.html">Eliminazione account e dati</a> · <a href="terms.html">Termini di utilizzo</a></p>
       </section>
     </main>
   </body>

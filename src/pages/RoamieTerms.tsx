@@ -13,32 +13,45 @@ const sections = [
     title: "Uso dell'app",
     items: [
       "Roamie aiuta a organizzare viaggi di gruppo: itinerari, mappa delle tappe, spese condivise e chat.",
-      "Per usarla serve un account. Sei responsabile dei contenuti che inserisci e condividi con i compagni di viaggio (testi, foto, spese).",
-      "Non usare l'app per contenuti illeciti, offensivi o che violano i diritti di altri. Gli account che lo fanno possono essere sospesi.",
+      "Per usarla serve un account e devi avere almeno 18 anni: lo confermi quando accetti questi termini. Le versioni Android precedenti, che non chiedono ancora questa conferma, non sono comunque destinate ai minori di 14 anni.",
+      "Tieni al sicuro le credenziali e scrivici se sospetti che qualcun altro stia usando il tuo account.",
+      "Spese e saldi sono annotazioni condivise: i pagamenti tra viaggiatori avvengono fuori dall'app.",
+    ],
+  },
+  {
+    title: "Contenuti e rispetto degli altri",
+    items: [
+      "I contenuti che inserisci (testi, foto, spese) restano tuoi e ne sei responsabile. Ci autorizzi a conservarli e a mostrarli alle persone con cui li condividi, solo per far funzionare il servizio e gestire le segnalazioni.",
+      "Prima di caricare dati o foto di altre persone, assicurati di poterlo fare.",
+      "Sono vietati contenuti illeciti, minacce, molestie, odio, immagini sessualmente esplicite, spam e violazioni della privacy o dei diritti di altri. Non c'è tolleranza per contenuti offensivi o utenti che commettono abusi.",
+      "Nelle versioni che lo prevedono puoi segnalare un messaggio o il suo autore e bloccare un utente dalla chat. Possiamo rimuovere i contenuti e sospendere gli account che violano queste regole.",
+      "Per segnalare un abuso o contestare una decisione scrivi a vrexas.developer@gmail.com.",
     ],
   },
   {
     title: "Piano gratuito",
     items: [
-      "Il piano gratuito include la pubblicità e alcuni limiti, ad esempio sul numero di viaggi e di tappe. Alcuni contenuti si sbloccano guardando un video con premio.",
+      "Il piano gratuito può mostrare pubblicità e ha alcuni limiti, ad esempio sul numero di viaggi e di tappe. Alcune azioni aggiuntive si sbloccano guardando un video con premio.",
       "I limiti possono cambiare nel tempo: quelli in vigore sono indicati nell'app.",
     ],
   },
   {
-    title: "Premium",
+    title: "Premium e acquisti",
     items: [
-      "Premium è un abbonamento mensile acquistato tramite Google Play, che si rinnova automaticamente fino alla disdetta.",
-      "Puoi disdirlo in qualsiasi momento da Google Play > Pagamenti e abbonamenti; resta attivo fino alla fine del periodo già pagato.",
+      "Premium è un abbonamento mensile acquistato tramite App Store su iPhone o Google Play su Android. Il prezzo è mostrato prima dell'acquisto.",
+      "L'abbonamento si rinnova automaticamente ogni mese finché non lo disdici. Su iPhone va disdetto almeno 24 ore prima della fine del periodo in corso.",
+      "Puoi disdirlo dalle impostazioni del tuo account Apple, in Abbonamenti, oppure da Google Play > Pagamenti e abbonamenti. Resta attivo fino alla fine del periodo già pagato.",
       "Premium sblocca i suggerimenti IA (fino a 30 richieste al mese), la scelta dei luoghi sulla mappa, viaggi e tappe illimitati, la chat di gruppo e rimuove la pubblicità. La chat è disponibile anche ai compagni dei viaggi creati da un utente Premium.",
-      "\"Rimuovi pubblicità\" è un acquisto una tantum che disattiva gli annunci per sempre sull'account, senza sbloccare le funzioni Premium.",
-      "Rimborsi e pagamenti seguono le regole di Google Play.",
+      "\"Rimuovi pubblicità\" è un acquisto una tantum che disattiva gli annunci sull'account, senza sbloccare le funzioni Premium.",
+      "Gli acquisti sono legati al tuo account Roamie. Per ripristinarli usa lo stesso account Roamie e lo stesso account dello store.",
+      "Pagamenti e rimborsi sono gestiti da Apple o da Google secondo le loro regole, fatti salvi i tuoi diritti di consumatore.",
     ],
   },
   {
     title: "Mappe, luoghi e IA",
     items: [
-      "Mappe, indirizzi e informazioni sui luoghi provengono da servizi Google e possono essere incompleti o non aggiornati.",
-      "Gli itinerari suggeriti dall'IA sono proposte automatiche: verifica sempre orari di apertura, distanze, prenotazioni e sicurezza prima di partire.",
+      "Mappe, indirizzi e informazioni sui luoghi provengono da servizi di Google e, su iPhone, anche di Apple. Possono essere incompleti o non aggiornati.",
+      "Gli itinerari suggeriti dall'IA sono proposte automatiche e possono contenere errori: verifica sempre orari di apertura, distanze, prenotazioni e sicurezza prima di partire.",
       "Alcune funzioni hanno limiti di utilizzo mensili e richiedono una connessione internet.",
     ],
   },
@@ -53,6 +66,7 @@ const sections = [
     items: [
       "L'app è fornita così com'è. Il titolare fa il possibile per mantenerla funzionante, ma non garantisce l'assenza di interruzioni o errori.",
       "Questi termini possono essere aggiornati: le modifiche importanti verranno comunicate nell'app o su questa pagina.",
+      "Per l'app scaricata dall'App Store si applica anche il contratto di licenza standard di Apple (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/).",
       "Si applica la legge italiana, fatti salvi i diritti inderogabili del consumatore.",
     ],
   },
@@ -77,7 +91,7 @@ const RoamieTerms = () => {
                 <img src={roamieIcon} alt="Icona Roamie" className="h-14 w-14 rounded-2xl" />
                 <div>
                   <p className="font-mono text-sm font-semibold uppercase tracking-widest text-[#ffd27a]">Roamie</p>
-                  <p className="text-sm font-medium text-[#8e9099]">Ultimo aggiornamento: 4 novembre 2026</p>
+                  <p className="text-sm font-medium text-[#8e9099]">Ultimo aggiornamento: 23 dicembre 2026</p>
                 </div>
               </div>
               <h1 className="font-heading text-4xl font-bold leading-tight md:text-6xl">
@@ -113,9 +127,9 @@ const RoamieTerms = () => {
             <aside className="h-fit rounded-lg border border-[#d9d5cc] bg-white p-6">
               <h2 className="font-heading text-xl font-bold">Sintesi</h2>
               <div className="mt-5 space-y-3 text-sm leading-6 text-[#43474e]">
-                <p>Serve un account e sei responsabile dei contenuti che condividi.</p>
-                <p>Il piano gratuito ha pubblicità e alcuni limiti.</p>
-                <p>Premium è un abbonamento mensile Google Play, disdicibile in qualsiasi momento.</p>
+                <p>Serve un account, devi avere almeno 18 anni e sei responsabile dei contenuti che condividi.</p>
+                <p>Il piano gratuito può mostrare pubblicità e alcuni limiti.</p>
+                <p>Premium è un abbonamento mensile App Store o Google Play, disdicibile in qualsiasi momento.</p>
                 <p>Mappe e suggerimenti IA sono un aiuto: verifica sempre prima di partire.</p>
               </div>
             </aside>
